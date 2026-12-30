@@ -555,6 +555,17 @@ jobs:
           name: rustdesk-unsigned-msi-template-${{ matrix.job.arch }}
           path: ./msi-template
 
+      - name: Upload Soluciona client (exe + msi)
+        # Garante o entregavel como artefato do run, independente do Publish Release.
+        if: env.UPLOAD_ARTIFACT == 'true'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: soluciona-client-${{ matrix.job.arch }}
+          path: |
+            ./SignOutput/rustdesk-*.exe
+            ./SignOutput/rustdesk-*.msi
+          if-no-files-found: error
+
       - name: Sign rustdesk self-extracted file
         if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
         shell: bash
