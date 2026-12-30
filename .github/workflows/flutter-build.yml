@@ -189,6 +189,13 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip (subosito/flutter-action needs it on a cold Windows runner)
+        # Em runner windows-2022 sem cache, o setup.sh do flutter-action baixa o SDK e
+        # chama `unzip`, que nao vem na imagem -> "unzip: command not found" e o Flutter
+        # nao fica no PATH. Instalamos o unzip antes para a extracao funcionar.
+        shell: pwsh
+        run: choco install unzip -y --no-progress
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
