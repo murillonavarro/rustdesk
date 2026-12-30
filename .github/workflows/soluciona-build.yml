@@ -1,0 +1,21 @@
+name: Soluciona - build do cliente Windows
+
+# Dispare manualmente: aba Actions -> "Soluciona - build do cliente Windows"
+# -> Run workflow (branch soluciona). Reusa o flutter-build.yml (ja enxugado
+# para Windows x64) e publica rustdesk-1.5.5-x86_64.exe + .msi num Release
+# "soluciona" do fork.
+#
+# NAO defina a secret SIGN_BASE_URL: deixando-a vazia, a env do flutter-build
+# vira "-2" e TODOS os passos de assinatura sao pulados (exe sem assinatura, de
+# proposito). Definir SIGN_BASE_URL=-2 faria a env virar "-2-2" e tentaria
+# assinar (falha). Por isso: nenhuma secret.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/flutter-build.yml
+    with:
+      upload-artifact: true
+      upload-tag: "soluciona"
+    secrets: inherit

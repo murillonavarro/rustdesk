@@ -380,7 +380,7 @@ class ChatModel with ChangeNotifier {
     mobileClearClientUnread(key.connId);
   }
 
-  receive(int id, String text) async {
+  receive(int id, String text) async { return; /* chat desativado (Soluciona) */
     final session = parent.target;
     if (session == null) {
       debugPrint("Failed to receive msg, session state is null");
@@ -491,7 +491,7 @@ class ChatModel with ChangeNotifier {
     });
   }
 
-  send(ChatMessage message) {
+  send(ChatMessage message) { return; /* chat desativado (Soluciona) */
     String trimmedText = message.text.trim();
     if (trimmedText.isEmpty) {
       return;
